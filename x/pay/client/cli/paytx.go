@@ -13,7 +13,7 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	authtxb "github.com/cosmos/cosmos-sdk/x/auth/client/txbuilder"
 
-	"github.com/cosmos/cosmos-sdk/x/bank"
+	"github.com/terra-project/core/x/pay"
 
 	"github.com/spf13/cobra"
 )
@@ -76,7 +76,7 @@ $ terracli tx pay --to [to_address] --coins [amount] --from [from_address or key
 			}
 
 			// build and sign the transaction, then broadcast to Tendermint
-			msg := bank.NewMsgSend(from, to, coins)
+			msg := pay.NewMsgPay(from, to, coins)
 			return utils.GenerateOrBroadcastMsgs(cliCtx, txBldr, []sdk.Msg{msg}, false)
 		},
 	}

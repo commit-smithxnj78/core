@@ -12,7 +12,6 @@ import (
 	sdk "github.com/cosmos/cosmos-sdk/types"
 	"github.com/cosmos/cosmos-sdk/types/rest"
 
-	"github.com/cosmos/cosmos-sdk/x/bank"
 	"github.com/terra-project/core/x/pay"
 )
 
@@ -25,12 +24,6 @@ func RegisterRoutes(cliCtx context.CLIContext, r *mux.Router, cdc *codec.Codec, 
 type SendReq struct {
 	BaseReq rest.BaseReq `json:"base_req"`
 	Coins   sdk.Coins    `json:"coins"`
-}
-
-var msgCdc = codec.New()
-
-func init() {
-	pay.RegisterCodec(msgCdc)
 }
 
 // SendRequestHandlerFn - http request handler to send coins to a address.
@@ -73,7 +66,7 @@ func SendRequestHandlerFn(cdc *codec.Codec, kb keys.Keybase, cliCtx context.CLIC
 			req.BaseReq.Sequence = account.GetSequence()
 		}
 
-		msg := bank.NewMsgSend(fromAddr, toAddr, req.Coins)
+		msg := pay.NewMsgPay(fromAddr, toAddr, req.Coins)
 		clientrest.WriteGenerateStdTxResponse(w, cdc, cliCtx, req.BaseReq, []sdk.Msg{msg})
 	}
 }
