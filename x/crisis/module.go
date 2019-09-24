@@ -39,7 +39,7 @@ func (AppModuleBasic) RegisterCodec(cdc *codec.Codec) {
 
 // default genesis state
 func (AppModuleBasic) DefaultGenesis() json.RawMessage {
-	// customize to set default genesis state constant fee denom to luna
+	// customize to set default genesis state constant fee denom to uluna
 	defaultGenesisState := DefaultGenesisState()
 	defaultGenesisState.ConstantFee.Denom = core.MicroLunaDenom
 
